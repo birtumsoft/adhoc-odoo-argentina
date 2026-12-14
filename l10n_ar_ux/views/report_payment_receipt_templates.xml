@@ -1,9 +1,10 @@
 <odoo>
 
     <template id="report_payment_receipt" inherit_id="account.report_payment_receipt">
-        <t t-call="account.report_payment_receipt_document" position="attributes">
+        <!-- Static t-call, or one already rewritten by l10n_ar_tax / account_payment_pro. -->
+        <xpath expr="//t[@t-foreach='docs']/t[contains(@t-call, 'report_payment_receipt_document')]" position="attributes">
             <attribute name="t-call">#{ o._get_name_receipt_report('account.report_payment_receipt_document') }</attribute>
-        </t>
+        </xpath>
     </template>
 
 </odoo>
